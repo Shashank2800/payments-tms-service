@@ -1,0 +1,163 @@
+---
+server:
+  port: 8008
+  tomcat:
+    max-swallow-size: -1
+    max-http-form-post-size: 2048MB
+    max-part-count: 100
+
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ina.payments123@gmail.com
+    password: lpbftvddnpanrnwr
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    cache: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5s
+
+  jpa:
+    generate-ddl: false
+    ddl-auto: none
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: ${HIBERNATE_DIALECT}
+        default_schema: ${DEFAULT_SCHEMA}
+  application:
+    name: ina-pay-gtms
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 2048MB
+      max-request-size: 2048MB
+
+timestamp:
+  validity:
+    ms: 28800000
+
+ina:
+  property-config:
+    issuerDetails:
+      "RBL": "123456789012345"
+      "MADA": "678901234567890"
+      "ANM": "234567890123456"
+      "TXN": "789012345678901"
+      "TMS": "890123456789012"
+    keyType:
+      "ECC": "ECDH,ECMQV,ECDSA,EdDSA,ECIES,Curve25519,Curve448,secp256k1,SM2"
+      "RSA": "RSASSA-PKCS1-v1_5,RSASSA-PSS,RSAES-PKCS1-v1_5,RSAES-OAEP,RSA-SHA256, RSA-SHA512,TLS/SSL, IPsec, SSH,PKI, S/MIME, CMS"
+    certificateSubRequest:
+      "org": "INA_PAYMENTS"
+      "locale": "BANGALORE"
+      "state": "KA"
+      "country": "IN"
+    algoToBeUsed:
+      "CA": "ECP521"
+      "LEAF": "ECP256"
+    certTypeAndAssociatedParent:
+      "TXN_SUB_CA": "TXN_SUB_CA,ROOT_CA"
+      "TXN_SERVER_SUB_CA": "TXN_SERVER_SUB_CA,TXN_SUB_CA,ROOT_CA"
+      "TXN_SPOS_SUB_CA": "TXN_SPOS_SUB_CA,TXN_SUB_CA,ROOT_CA"
+      "TXN_SERVER_ENCRYPTION_KP": "TXN_SERVER_ENCRYPTION_KP,TXN_SERVER_SUB_CA,TXN_SUB_CA,ROOT_CA"
+      "TXN_SERVER_SIGNATURE_KP": "TXN_SERVER_SIGNATURE_KP,TXN_SERVER_SUB_CA,TXN_SUB_CA,ROOT_CA"
+      "TXN_SPOS_ENCRYPTION_KP": "TXN_SPOS_ENCRYPTION_KP,TXN_SPOS_SUB_CA,TXN_SUB_CA,ROOT_CA"
+      "TXN_SPOS_SIGNATURE_KP": "TXN_SPOS_SIGNATURE_KP,TXN_SPOS_SUB_CA,TXN_SUB_CA,ROOT_CA"
+    dekKeyConfiguration:
+      "KEY_TYPE": "DEK"
+      "USE_MODE": "BOTH"
+      "ALGO": "A128"
+    ivForAEKEncryptionAndDecryption: "9879082765109538"
+    keyExpiryForYear: "31536000000"
+    KeyExportToolPath:
+      "macOS": "src/main/resources/cert-tools/macOS/KeyExportTool"
+      "linux": "src/main/resources/cert-tools/Linux/KeyExportTool"
+      "windows": "src/main/resources/cert-tools/Windows/KeyExportTool.exe"
+    tr31KeyBlockHeader:
+      "keyBlockType": "D"
+      "keyUsage": "S2"
+      "export": "E"
+      "algorithm": "E"
+      "keyUseFor": "B"
+      "version": "00"
+  database:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driverClassName: ${DB_DRIVER_CLASS_NAME}
+    poolName: INAMHHikariCP
+    maxPoolSize: 100
+    minimumIdle: 10
+    idleTimeout: 600000
+    maxLifetime: 1800000
+    connectionTimeout: 60000
+    leakDetectionThreshold: 10000
+    autoCommit: false
+    cachePrepStmts: true
+    prepStmtCacheSize: 1024
+    prepStmtCacheSqlLimit: 4096
+    useServerPrepStmts: true
+    housekeepingPeriodMs: 60000
+
+aws:
+  region: ap-south-1
+  credentials:
+    accessKey: ${AWS_ACCESS_KEY}
+    secretKey: ${SECRET_ACCESS_KEY}
+
+s3:
+  bucket:
+    name: ina-payments-gtms-files
+
+client:
+  reference: tms-client
+
+keycloak:
+  auth:
+    issuer: ${KEYCLOAK_AUTH_ISSUER}
+  certs:
+    url: ${KEYCLOAK_CERTS_URL}
+
+tnx:
+  acquirer:
+    #    create: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/acquirer/create
+    create: ${TXN_ACQUIRER_CREATE}
+    #    update: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/acquirer/update
+    update: ${TXN_ACQUIRER_UPDATE}
+    #    delete: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/acquirer/delete
+    delete: ${TXN_ACQUIRER_DELETE}
+  device:
+    create: ${TXN_DEVICE_CREATE}
+    update: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/device/profile/update
+
+config:
+  heartbeat-interval: 10
+  schedule-interval: "0 */2 * * * *"
+  report:
+    overview-no-of-days: 7
+
+keyAuth:
+  login:
+    pos: https://ina.pos.keyauth.ngrok.dev/api/user/pos/login
+  user:
+    create: http://localhost:9090/api/admin/create
+
+sender:
+  email: no-reply@inapayments.com

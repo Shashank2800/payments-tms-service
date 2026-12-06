@@ -1,0 +1,38 @@
+---
+ina:
+  database:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driverClassName: ${DB_DRIVER_CLASS_NAME}
+    poolName: INAMHHikariCP
+    maxPoolSize: 100
+    minimumIdle: 10
+    idleTimeout: 600000
+    maxLifetime: 1800000
+    connectionTimeout: 60000
+    leakDetectionThreshold: 10000
+    autoCommit: false
+    cachePrepStmts: true
+    prepStmtCacheSize: 1024
+    prepStmtCacheSqlLimit: 4096
+    useServerPrepStmts: true
+    housekeepingPeriodMs: 60000
+client:
+  reference: ${CLIENT_REFERENCE}
+keycloak:
+  auth:
+    issuer: ${KEYCLOAK_AUTH_ISSUER}
+  certs:
+    url: ${KEYCLOAK_CERTS_URL}
+
+application:
+  roles: ${CLIENT_APPLICATION_ROLES}
+#  roles: '[{"role": "TMS_ADMIN", "endpoints": ["/api/ina/tms/*"]}]'
+#, {"role": "POS_USER", "endpoints": ["/api/ina/tms/GET_TERMINAL", "/api/ina/tms/GET_TERMINAL"]}
+config:
+  heartbeat-interval: 10
+  schedule-interval: "* */10 * * * *"
+  #  schedule-interval: "0 0 */1 * * *"
+  report:
+    overview-no-of-days: 7

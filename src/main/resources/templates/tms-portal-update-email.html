@@ -1,0 +1,96 @@
+<!-- Subject: TOMS Update Notification -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>ITOMS Update Notification</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f6f8; font-family:Arial, sans-serif;">
+
+<!-- Hidden preheader for email preview -->
+<div style="display:none; font-size:1px; color:#f4f6f8; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">
+    TOMS will be temporarily unavailable during system update
+</div>
+
+<table style="background-color:#f4f6f8; border-collapse:collapse; width:100%;">
+    <th></th>
+    <tr>
+        <td style="padding:30px 0; text-align:center;">
+
+            <!-- Main Email Card -->
+            <table style="background-color:#ffffff; border-collapse:collapse; margin:0 auto; max-width:650px; width:100%;">
+
+                <!-- Header Image -->
+                <tr>
+                    <th style=" border: 1px solid #f1eeee; justify-content: center; display: flex; padding: 40px 0px; text-align: center;">
+                        <img src="https://inapayments.com/static/media/inalogo.c8906c7eab12a1ccdcc1.png"
+                             alt="ITOMS"
+                             style="display:block; width:100%; max-width:250px; height:auto;">
+                    </th>
+                </tr>
+
+                <!-- Body Content -->
+                <tr>
+                    <td style="padding:30px 40px; text-align:left;">
+
+                        <h2 style="margin:0 0 20px; font-size:18px; color:#222222;">
+                            ITOMS Update Notification
+                        </h2>
+
+                        <p style="margin:0 0 15px; font-size:14px; color:#333333;">
+                            Dear <span th:text="${username}">Customer</span>,
+                        </p>
+
+                        <p style="margin:0 0 15px; font-size:14px; color:#333333;">
+                            In order to provide you with better service, we will be performing updates on ITOMS.
+                            During the update, the system will be temporarily unavailable.
+                        </p>
+
+                        <p style="margin:0 0 15px; font-size:14px; color:#333333;">
+                            <strong>Update time:</strong>
+                            From <strong><span th:text="${fromDate}">fromDate</span></strong>
+                            To <strong><span th:text="${toDate}">toDate</span></strong>
+                        </p>
+
+                        <p style="margin:0 0 15px; font-size:14px; color:#333333;">
+                            <strong>Update content:</strong> <span th:text="${body}">body</span>.
+                        </p>
+
+                        <p style="margin:0 0 15px; font-size:14px; color:#333333;">
+                            We apologize for any inconvenience and appreciate your understanding.
+                            If you have any questions, please feel free to contact our support team.
+                        </p>
+
+                        <p style="margin:0 0 15px; font-size:14px; color:#333333;">
+                            Best regards,<br>
+                            <strong>Team Ina Payments</strong>
+                        </p>
+
+                        <p style="font-size:12px; color:#777777; margin-top:10px;">
+                            <strong><span th:text="${currentDate}">currentDate</span></strong>
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- Footer Section -->
+                <tr>
+                    <td style="background-color: #f4f6f8; color: #333333; padding:20px 40px; font-size:12px; text-align:center;">
+
+
+                        <p>If you have any questions or need assistance, feel free to <a href="mailto:support@inapayments.com">contact us</a>.</p>
+                        <p>&copy; 2026 Your Company Name. All rights reserved.</p>
+
+                    </td>
+                </tr>
+
+            </table>
+            <!-- End Email Card -->
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

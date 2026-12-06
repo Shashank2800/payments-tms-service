@@ -1,0 +1,151 @@
+---
+server:
+  port: 8008
+  tomcat:
+    max-swallow-size: -1
+    max-http-form-post-size: 2048MB
+    max-part-count: 100
+
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ina.payments123@gmail.com
+    password: lpbftvddnpanrnwr
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    cache: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5s
+
+  jpa:
+    generate-ddl: false
+    ddl-auto: none
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: inapay-zyro-gtms
+  application:
+    name: ina-pay-gtms
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 2048MB
+      max-request-size: 2048MB
+
+timestamp:
+  validity:
+    ms: 28800000
+
+ina:
+  database:
+    url: jdbc:postgresql://localhost:5432/mydatabase?currentSchema=inapay-zyro-gtms
+    username: postgres
+    password: admin
+    driverClassName: org.postgresql.Driver
+    poolName: INAMHHikariCP
+    maxPoolSize: 100
+    minimumIdle: 10
+    idleTimeout: 600000
+    maxLifetime: 1800000
+    connectionTimeout: 60000
+    leakDetectionThreshold: 10000
+    autoCommit: false
+    cachePrepStmts: true
+    prepStmtCacheSize: 1024
+    prepStmtCacheSqlLimit: 4096
+    useServerPrepStmts: true
+    housekeepingPeriodMs: 60000
+
+client:
+  reference: tms-client
+keycloak:
+  auth:
+    issuer: https://keyauth.inapayments.com:8443/realms/InaPayments
+  certs:
+    url: https://keyauth.inapayments.com:8443/realms/InaPayments/protocol/openid-connect/certs
+  admin:
+    url: https://keyauth.inapayments.com:8443/admin/realms/InaPayments
+  tms:
+    url: https://terminal-management-system.netlify.app
+
+application:
+  roles: '[
+    {
+      "roles": ["TMS_ADMIN"],
+      "endpoints": ["/api/ina/tms/**"]
+    },
+    {
+      "roles": ["TMS_ADMIN", "MERCHANT"],
+      "endpoints": [
+  "/api/ina/tms/merchant/get",
+  "/api/ina/tms/merchant/update",
+  "/api/ina/tms/merchant/getAll",
+  "/api/ina/tms/model/getAll",
+  "/api/ina/tms/model/getAllModelsAssociatedWithStore",
+  "/api/ina/tms/model/getAllModelsAssociatedWithMerchant",
+  "/api/ina/tms/acquirerTxn/getAll",
+  "/api/ina/tms/acquirerTxn/getDeviceAssociatedAcquirers",
+  "/api/ina/tms/makerChecker/maxDeviceCountRequest/create",
+  "/api/ina/tms/makerChecker/maxDeviceCountRequest/fetchAll",
+  "/api/ina/tms/makerChecker/maxDeviceCountRequest/fetchAllByPendingStatus",
+  "/api/ina/tms/makerChecker/maxRkiCountRequest/create",
+  "/api/ina/tms/makerChecker/maxRkiCountRequest/fetchAll",
+  "/api/ina/tms/makerChecker/maxRkiCountRequest/fetchAllByPendingStatus",
+  "/api/ina/tms/store/**",
+  "/api/ina/tms/device/**",
+  "/api/ina/tms/heartbeat/**",
+  "/api/ina/tms/posLogs/**",
+  "/api/ina/tms/configFiles/**",
+  "/api/ina/tms/scheduleConfigFiles/**",
+  "/api/ina/tms/parameter/**",
+  "/api/ina/tms/scheduleParameter/**",
+  "/api/ina/tms/packageFiles/**",
+  "/api/ina/tms/schedulePackageFiles/**",
+  "/api/ina/tms/scheduleRki/**",
+  "/api/ina/tms/reports/**",
+  "/api/v1/ina/device/setupDeviceAuth"
+]
+    }
+  ]'
+
+tnx:
+  acquirer:
+    #    create: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/acquirer/create
+    create: https://ina.pos.txn.ngrok.dev/txn/api/acquirer/create
+    #    update: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/acquirer/update
+    update: https://ina.pos.txn.ngrok.dev/txn/api/acquirer/update
+    #    delete: http://ec2-65-0-85-78.ap-south-1.compute.amazonaws.com:8804/txn/api/acquirer/delete
+    delete: https://ina.pos.txn.ngrok.dev/txn/api/acquirer/delete
+  device:
+    create: https://ina.pos.txn.ngrok.dev/txn/api/device/profile/create
+    update: https://ina.pos.txn.ngrok.dev/txn/api/device/profile/update
+
+config:
+  heartbeat-interval: 10
+  schedule-interval: "0 */2 * * * *"
+  report:
+    overview-no-of-days: 7
+
+logging:
+  level:
+    org.flywaydb.core: TRACE
+
+sender:
+  email: no-reply@inapayments.com

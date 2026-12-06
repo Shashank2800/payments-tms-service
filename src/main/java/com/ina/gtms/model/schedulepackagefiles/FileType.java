@@ -1,0 +1,5 @@
+package com.ina.gtms.model.schedulepackagefiles;
+
+public enum FileType {
+    DASHBOARD_BANNER, DASHBOARD_VIDEO, SCREENSAVER, INTERSTITIAL_AD, POPUP_AD, BANNER_AD, LOGIN_SCREEN, SPLASH_SCREEN, APP_BAR, PACKAGE, FIRMWARE
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        .details {
+            margin-top: 20px;
+        }
+        .details p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #777;
+            text-align: center;
+        }
+        .footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        .best-wishes {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Welcome, <span th:text="${userName}">User</span>!</h1>
+    <p>Thank you for registering with us. Below are your registration details:</p>
+
+    <div class="details">
+        <ul>
+            <li><strong>Username:</strong> <span th:text="${userName}">User</span></li>
+            <li><strong>Password:</strong> <span th:text="${password}">Password123</span></li>
+            <li><strong>Url:</strong><a th:href="${portalUrl}" th:text= "${portalUrl}" class="button"></a></li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>If you have any questions or need assistance, feel free to <a href="mailto:support@inapayments.com">contact us</a>.</p>
+        <p>&copy; 2026 Your Company Name. All rights reserved.</p>
+    </div>
+
+    <div class="best-wishes">
+        <p>Best wishes,</p>
+        <p>Team InaPayments</p>
+    </div>
+</div>
+</body>
+</html>
